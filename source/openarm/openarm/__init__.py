@@ -12,11 +12,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-blank_issues_enabled: false
-contact_links:
-  - name: Discord
-    url: https://discord.gg/FsZaZ4z3We
-    about: Please ask and answer questions here.
-  - name: GitHub Discussions
-    url: https://github.com/enactic/openarm_isaac_lab/discussions
-    about: If you prefer GitHub Discussions to Discord, you can use GitHub Discussions too.
+# Register Gym environments.
+from .tasks import *
+
+# Register UI extensions.
+from .ui_extension_example import *

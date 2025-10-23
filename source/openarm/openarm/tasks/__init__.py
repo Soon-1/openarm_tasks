@@ -12,14 +12,13 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-name: Bug Report
-description: File a bug report.
-type: Bug
-body:
-  - type: textarea
-    id: description
-    attributes:
-      label: Describe the problem you got
-      description: It's better that you provide information as much as possible.
-    validations:
-      required: true
+##
+# Register Gym environments.
+##
+
+from isaaclab_tasks.utils import import_packages
+
+# The blacklist is used to prevent importing configs from sub-packages
+_BLACKLIST_PKGS = ["utils", ".mdp"]
+# Import all configs in this package
+import_packages(__name__, _BLACKLIST_PKGS)
