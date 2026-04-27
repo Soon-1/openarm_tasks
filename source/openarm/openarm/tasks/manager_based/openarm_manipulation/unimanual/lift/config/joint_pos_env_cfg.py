@@ -87,6 +87,46 @@ class OpenArmCubeLiftEnvCfg(LiftEnvCfg):
             ),
         )
 
+        # Add new block
+        self.scene.new_block = RigidObjectCfg(
+            prim_path="{ENV_REGEX_NS}/NewBlock",
+            init_state=RigidObjectCfg.InitialStateCfg(
+                pos=[0.5, 0.2, 0.1], rot=[1, 0, 0, 0]
+            ),
+            spawn=UsdFileCfg(
+                usd_path=f"{ISAAC_NUCLEUS_DIR}/Props/Blocks/DexCube/dex_cube_instanceable.usd",
+                scale=(0.6, 0.6, 0.6),
+                rigid_props=RigidBodyPropertiesCfg(
+                    solver_position_iteration_count=16,
+                    solver_velocity_iteration_count=1,
+                    max_angular_velocity=1000.0,
+                    max_linear_velocity=1000.0,
+                    max_depenetration_velocity=5.0,
+                    disable_gravity=False,
+                ),
+            ),
+        )
+
+        # Add plate
+        self.scene.plate = RigidObjectCfg(
+            prim_path="{ENV_REGEX_NS}/Plate",
+            init_state=RigidObjectCfg.InitialStateCfg(
+                pos=[0.6, 0, 0.01], rot=[1, 0, 0, 0]
+            ),
+            spawn=UsdFileCfg(
+                usd_path="/home/admin/openarm_isaac_lab/lightwheel_assets/Plate_A01.usd",
+                scale=(1.0, 1.0, 1.0),
+                rigid_props=RigidBodyPropertiesCfg(
+                    solver_position_iteration_count=16,
+                    solver_velocity_iteration_count=1,
+                    max_angular_velocity=1000.0,
+                    max_linear_velocity=1000.0,
+                    max_depenetration_velocity=5.0,
+                    disable_gravity=False,
+                ),
+            ),
+        )
+
         # Listens to the required transforms
         marker_cfg = FRAME_MARKER_CFG.copy()
         marker_cfg.markers["frame"].scale = (0.1, 0.1, 0.1)
