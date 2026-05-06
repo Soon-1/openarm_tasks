@@ -19,3 +19,9 @@ outputs
 .vscode
 */tutorials/
 datasets
+.claude/
+.trae/
+*.egg-info/
+video/
+data/
+lightwheel_assets/

@@ -16,9 +16,9 @@ import isaaclab.sim as sim_utils
 from isaaclab.actuators import ImplicitActuatorCfg
 from isaaclab.assets.articulation import ArticulationCfg
 
-from source.openarm.openarm.tasks.manager_based.openarm_manipulation import (
-    OPENARM_ROOT_DIR,
-)
+import os
+from pathlib import Path
+OPENARM_ROOT_DIR = Path(__file__).resolve().parents[4]  # 替代原来的导入
 
 OPEN_ARM_CFG = ArticulationCfg(
     spawn=sim_utils.UsdFileCfg(

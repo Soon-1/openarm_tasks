@@ -14,8 +14,10 @@
 
 
 from isaaclab.assets import RigidObjectCfg
-from isaaclab.sensors import FrameTransformerCfg
+from isaaclab.sensors import CameraCfg, FrameTransformerCfg
 from isaaclab.sensors.frame_transformer.frame_transformer_cfg import OffsetCfg
+from isaaclab.sim import schemas
+import isaaclab.sim as sim_utils
 from isaaclab.sim.schemas.schemas_cfg import RigidBodyPropertiesCfg
 from isaaclab.sim.spawners.from_files.from_files_cfg import UsdFileCfg
 from isaaclab.utils import configclass
@@ -24,6 +26,7 @@ from isaaclab.utils.assets import ISAAC_NUCLEUS_DIR
 from .. import mdp
 from ..place_env_cfg import (
     PlaceEnvCfg,
+    ObjectTableSceneCfg,
 )
 
 import math
@@ -32,18 +35,20 @@ import math
 # Pre-defined configs
 ##
 from isaaclab.markers.config import FRAME_MARKER_CFG  # isort: skip
-from source.openarm.openarm.tasks.manager_based.openarm_manipulation.assets.openarm_unimanual import (
+from openarm.tasks.manager_based.openarm_manipulation.assets.openarm_unimanual import (
     OPEN_ARM_CFG,
 )
 
 
 @configclass
 class OpenArmCubePlaceEnvCfg(PlaceEnvCfg):
+    scene: ObjectTableSceneCfg = ObjectTableSceneCfg(
+        num_envs=4096, env_spacing=2.5
+    )
+
     def __post_init__(self):
-        # post init of parent
         super().__post_init__()
 
-        # Set OpenArm as robot
         self.scene.robot = OPEN_ARM_CFG.replace(prim_path="{ENV_REGEX_NS}/Robot")
 
         # Set actions for the specific robot type (OpenArm)
@@ -147,10 +152,9 @@ class OpenArmCubePlaceEnvCfg(PlaceEnvCfg):
 @configclass
 class OpenArmCubePlaceEnvCfg_PLAY(OpenArmCubePlaceEnvCfg):
     def __post_init__(self):
-        # post init of parent
         super().__post_init__()
-        # make a smaller scene for play
         self.scene.num_envs = 50
         self.scene.env_spacing = 2.5
-        # disable randomization for play
         self.observations.policy.enable_corruption = False
+        self.scene.camera_top.data_types = ["rgb"]
+        self.scene.camera_top.update_period = 0.0
