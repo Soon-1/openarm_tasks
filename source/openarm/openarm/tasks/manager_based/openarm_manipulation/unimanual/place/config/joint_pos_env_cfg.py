@@ -119,7 +119,7 @@ class OpenArmCubePlaceEnvCfg(PlaceEnvCfg):
                 pos=[0.3, -0.15, 0.01], rot=[1, 0, 0, 0]
             ),
             spawn=UsdFileCfg(
-                usd_path="/home/admin/openarm_isaac_lab/lightwheel_assets/Plate_A01.usd",
+                usd_path="/home/admin/openarm_tasks/lightwheel_assets/Plate_A01.usd",
                 scale=(1.0, 1.0, 1.0),
                 rigid_props=RigidBodyPropertiesCfg(
                     solver_position_iteration_count=16,

@@ -211,15 +211,37 @@ logs/rsl_rl/openarm_place/<timestamp>/
 
 ## 模型回放
 
+### 前置准备
+
+回放前需要先安装openarm包：
+
+```bash
+cd /home/admin/openarm_tasks/source/openarm
+pip install -e .
+```
+
 ### 回放命令
 
-#### 基本回放
+#### 基本回放（非无头模式 - 可见GUI界面）
 
 ```bash
 conda activate env_isaaclab
-cd /home/admin/openarm_isaac_lab
+cd /home/admin/openarm_tasks
 
-python ./scripts/reinforcement_learning/rsl_rl/play.py \
+python ./scripts/reinforcement_learning/rl_games/play.py \
+    --task Isaac-Place-Cube-OpenArm-Play-v0 \
+    --checkpoint /path/to/model.pth \
+    --num_envs 16 \
+    --enable_cameras
+```
+
+#### 无头模式回放（后台运行）
+
+```bash
+conda activate env_isaaclab
+cd /home/admin/openarm_tasks
+
+python ./scripts/reinforcement_learning/rl_games/play.py \
     --task Isaac-Place-Cube-OpenArm-Play-v0 \
     --checkpoint /path/to/model.pth \
     --num_envs 16 \
@@ -230,7 +252,7 @@ python ./scripts/reinforcement_learning/rsl_rl/play.py \
 #### 录制视频回放
 
 ```bash
-python ./scripts/reinforcement_learning/rsl_rl/play.py \
+python ./scripts/reinforcement_learning/rl_games/play.py \
     --task Isaac-Place-Cube-OpenArm-Play-v0 \
     --checkpoint /path/to/model.pth \
     --num_envs 16 \
@@ -247,18 +269,31 @@ python ./scripts/reinforcement_learning/rsl_rl/play.py \
 | `--task` | 任务名称，使用Play版本 | `Isaac-Place-Cube-OpenArm-Play-v0` |
 | `--checkpoint` | 模型checkpoint路径 | 指定训练好的模型文件 |
 | `--num_envs` | 并行环境数量 | 16（避免GPU资源不足） |
-| `--headless` | 无图形界面后台运行 | 推荐使用 |
+| `--headless` | 无图形界面后台运行 | 不加此参数则显示GUI |
 | `--enable_cameras` | 启用相机渲染 | 必须添加 |
 | `--video` | 启用视频录制 | 可选 |
 | `--video_length` | 视频长度（步数） | 默认200 |
 
 ### 常见问题
 
-#### 1. 报错"A camera was spawned without the --enable_cameras flag"
+#### 1. 报错"No module named 'openarm'"
+
+**解决方案**：安装openarm包
+```bash
+cd /home/admin/openarm_tasks/source/openarm
+pip install -e .
+```
+
+#### 2. 报错"A camera was spawned without the --enable_cameras flag"
 
 **解决方案**：添加 `--enable_cameras` 参数
 
-#### 2. GPU资源不足错误（Unable to allocate descriptor sets）
+#### 3. USD文件路径错误
+
+如果遇到 `FileNotFoundError: USD file not found`，检查配置文件中的资源路径是否正确：
+- 盘子模型路径应为 `/home/admin/openarm_tasks/lightwheel_assets/Plate_A01.usd`
+
+#### 4. GPU资源不足错误（Unable to allocate descriptor sets）
 
 **解决方案**：减少并行环境数量
 ```bash
@@ -267,6 +302,13 @@ python ./scripts/reinforcement_learning/rsl_rl/play.py \
 
 # 正确示例（16个环境）
 --num_envs 16
+```
+
+#### 5. 模型文件位置
+
+已训练好的模型位于：
+```
+/home/admin/openarm_tasks/logs/rl_games/openarm_place/<timestamp>/nn/*.pth
 ```
 
 ---
