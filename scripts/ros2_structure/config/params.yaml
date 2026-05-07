@@ -1,0 +1,40 @@
+# VLA ROS Configuration
+
+vla_controller:
+  ros__parameters:
+    auto_start: false
+    max_episodes: 10
+    max_steps_per_episode: 500
+    language_instruction: "将方块放到盘子上"
+
+isaaclab_env:
+  ros__parameters:
+    task: "OpenArm-Place-v0"
+    camera_name: "camera_top"
+    num_envs: 1
+    publish_rate: 30.0
+    headless: false
+    use_sim_time: true
+
+smolvla_policy:
+  ros__parameters:
+    model_path: ""
+    device: "cuda"
+    inference_rate: 10.0
+    warmup_steps: 5
+
+rl_policy:
+  ros__parameters:
+    config_path: ""
+    checkpoint_path: ""
+    device: "cuda"
+    inference_rate: 30.0
+    deterministic: true
+
+data_collector:
+  ros__parameters:
+    output_dir: "./datasets"
+    max_episodes: 100
+    max_steps_per_episode: 500
+    save_frequency: 100
+    episode_prefix: "episode"

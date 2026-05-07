@@ -7,7 +7,7 @@
 - [代码结构](#代码结构)
 - [训练流程](#训练流程)
 - [模型回放](#模型回放)
-- [数据采集](#数据采集)
+- [VLA数据采集](#vla数据采集)
 - [API参考](#api参考)
 
 ---
@@ -313,7 +313,65 @@ pip install -e .
 
 ---
 
-## 数据采集
+## VLA数据采集
+
+本项目提供了从训练好的RL模型收集数据并转换为LeRobot Dataset v3.0格式的工具，可用于训练VLA模型（如SmolVLA）。
+
+### 快速开始
+
+#### 1. 收集数据
+
+```bash
+conda activate env_isaaclab
+cd /home/admin/openarm_tasks
+
+python ./scripts/vla/datacollect/datacollect.py \
+    --task Isaac-Place-Cube-OpenArm-Play-v0 \
+    --checkpoint /home/admin/openarm_tasks/logs/rl_games/openarm_place/2026-04-27_15-45-33/nn/openarm_place.pth \
+    --num_envs 16 \
+    --enable_cameras \
+    --num_episodes 50 \
+    --output_dir ./datasets/openarm_place
+```
+
+#### 2. 转换为LeRobot格式
+
+```bash
+python ./scripts/vla/datacollect/convert_to_lerobot.py \
+    --input_dir ./datasets/openarm_place \
+    --output_dir ./datasets/lerobot/openarm_place \
+    --repo_id your_username/openarm_place
+```
+
+#### 3. 使用SmolVLA训练
+
+```bash
+cd /home/admin/lerobot
+
+lerobot-train \
+    --policy.path=lerobot/smolvla_base \
+    --dataset.repo_id=your_username/openarm_place \
+    --batch_size=64 \
+    --steps=20000 \
+    --output_dir=outputs/train/my_smolvla
+```
+
+### 数据格式
+
+| 字段 | 类型 | 维度 | 说明 |
+|------|------|------|------|
+| `observation.state` | STATE | 8D | 7关节 + 夹爪位置 |
+| `action` | ACTION | 8D | 7关节动作 + 夹爪动作 |
+| `observation.images` | VISUAL | HxWx3 | 相机图像（可选） |
+| `language_instruction` | LANGUAGE | - | 任务描述 |
+
+### 详细文档
+
+详见 [scripts/vla/datacollect/README.md](scripts/vla/datacollect/README.md)
+
+---
+
+## 数据采集（旧版）
 
 ### 已采集数据
 
